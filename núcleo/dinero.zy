@@ -130,7 +130,7 @@
         neg = importe < 0
         a = absoluto(importe)
 
-        entera = "" (a / f)
+        entera = "" (a /! f)
         entera = agrupar(entera, moneda["miles"])
 
         cuerpo = entera
@@ -183,7 +183,7 @@
         f = factor(exp)
         neg = importe < 0
         a = absoluto(importe)
-        cuerpo = "" (a / f)
+        cuerpo = "" (a /! f)
         ? exp > 0 {
             resto = a % f
             resto_txt = "" resto
@@ -290,7 +290,7 @@
         ? partes <= 0 { <~ [] }
         s = signo(importe)
         a = absoluto(importe)
-        base = a / partes
+        base = a /! partes
         resto = a % partes
         salida = []
         i = 1
