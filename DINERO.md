@@ -53,18 +53,19 @@ De ahí sale la regla que gobierna un formateador de dinero: **el número de
 decimales no se conoce al escribir el código**. Llega en tiempo de ejecución,
 desde la configuración de la moneda.
 
-## 3. El rango: i53 en unidades menores
+## 3. El rango: 64 bits en unidades menores
 
-El entero de Zymbol es ±(2^53−1), *fail-closed* en los tres motores, así que un
-importe llega hasta:
+El entero de Zymbol es ±(2^63−1) desde la v0.0.13, *fail-closed* en todos los
+motores, así que un importe llega hasta:
 
 | exponente | máximo representable |
 |---|---|
-| 0 (CLP, JPY) | 9 007 199 254 740 991 |
-| 2 (USD, EUR) | 90 071 992 547 409,91 |
-| 3 (KWD) | 9 007 199 254 740,991 |
+| 0 (CLP, JPY) | 9 223 372 036 854 775 807 |
+| 2 (USD, EUR) | 92 233 720 368 547 758,07 |
+| 3 (KWD) | 9 223 372 036 854 775,807 |
 
-Noventa billones de euros al céntimo. No es un límite que un libro real vaya a
+Noventa y dos mil billones de euros al céntimo (eran noventa billones hasta la
+v0.0.12). No es un límite que un libro real vaya a
 tocar, y conviene decirlo: **la razón para usar enteros no es el rango.**
 
 ## 4. Una división de dinero se reparte; no se redondea
@@ -103,7 +104,7 @@ argumento de esa cabecera. Medido sobre 400 000 importes:
 | magnitud (unidades menores) | importes mal escritos |
 |---|---|
 | por debajo de 10^15 | **0** |
-| de 10^15 al tope de i53 | **9,2 %** |
+| de 10^15 a 2^53 (el tope de entonces) | **9,2 %** |
 
 Es decir: un programa que convierta el entero a flotante solo para escribirlo
 acierta hasta 10^15 unidades menores — diez billones de euros, si el exponente

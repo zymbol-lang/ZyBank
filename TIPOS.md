@@ -64,9 +64,9 @@ la tupla. Solo dos de los doce no son icónicos y los dos están señalados en
 
 ## 2. Los básicos
 
-**`###` Entero.** Entero seguro de ±(2⁵³−1). Salirse del rango es `##Range`, no
-un número mal: es fail-closed en los tres motores desde v0.0.9. Por eso un
-epoch en nanosegundos (~1.7e18) no cabe y `std/time` trabaja en milisegundos.
+**`###` Entero.** Entero de 64 bits, ±(2⁶³−1) desde v0.0.13 (antes ±(2⁵³−1)). Salirse del rango es `##Range`, no
+un número mal: es fail-closed en todos los motores desde v0.0.9.
+`std/time` trabaja en milisegundos.
 
 **`##.` Flotante.** IEEE-754 de doble precisión. `==` es **exacto**, sin
 tolerancia: `0.1 + 0.2 == 0.3` es `#0`. La promoción Int/Float ocurre antes, así
